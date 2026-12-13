@@ -3,7 +3,7 @@ name: excel-authoring
 description: "Create, edit, analyze, and verify local Excel workbook files, or make targeted changes in an open Microsoft Excel workbook through an advertised connected session. Route cloud spreadsheets to their connector."
 license: Apache-2.0
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Excel authoring
@@ -34,7 +34,7 @@ Use tables for sortable data and keep complete records on each row. Put dense su
 3. For OOXML workbooks, run `python3 "<skill-dir>/scripts/check_xlsx.py" "final.xlsx" --layout --min-font-pt 10`, choosing the threshold for the reader. Read [inspection.md](references/inspection.md). Structural `passed` and `layout_review` are separate; this checker neither calculates nor establishes visual acceptance.
 4. Render all visible sheets for a new workbook, or affected sheets and dependent views for a targeted edit. Inspect titles, labels, units, wrapping, charts, `#####`, merges, conditional formatting and print boundaries at ordinary reading scale. After layout changes, re-render the affected views. Pane dividers may require a native viewport check.
 5. When available and permitted, open the exact candidate normally in Microsoft Excel and inspect key calculated values. See [native-verification.md](references/native-verification.md). The bundled read-only helper does not persist recalculated caches or prove formula correctness; do not present it as a substitute for saved-file calculation verification.
-6. Bind evidence to the final path/hash (or live session identity and re-read state). Any later save invalidates that identity. Report content/formula, package, native-open and visual results with precise gaps. Missing a renderer or calculation engine leaves that check unverified; a library reload is not an equivalent check.
+6. Bind evidence to the final path/hash (or live session identity and re-read state). Any later save invalidates that identity. Report content/formula, package, native-open and visual results with precise gaps. Open the report with those gaps, missing inputs and any decision the user must make, before the results. Missing a renderer or calculation engine leaves that check unverified; a library reload is not an equivalent check.
 
 ## Boundaries
 

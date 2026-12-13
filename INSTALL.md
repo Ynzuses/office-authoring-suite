@@ -1,6 +1,6 @@
 # Office Authoring Suite: installation and deployment
 
-This guide uses the Vercel `skills` CLI behind [skills.sh](https://skills.sh/docs/cli). Commands pin the installer to `skills@1.7.4`; the product tag is `v1.0.1`. These are independent versions. Remote commands require the repository and tag to have been published. Before that, use the local-directory route below.
+This guide uses the Vercel `skills` CLI behind [skills.sh](https://skills.sh/docs/cli). Commands pin the installer to `skills@1.7.4`; the product tag is `v1.0.2`. These are independent versions. Remote commands require the repository and tag to have been published. Before that, use the local-directory route below.
 
 ## 1. Prepare the environment and inspect existing installations
 
@@ -19,8 +19,8 @@ The first npx run may ask to download the CLI. Inspect existing Skills with the 
 ## 2. Inspect members, then install
 
 ```sh
-npx skills@1.7.4 add https://github.com/Ynzuses/office-authoring-suite/tree/v1.0.1 --list
-npx skills@1.7.4 add https://github.com/Ynzuses/office-authoring-suite/tree/v1.0.1 --skill "*" --agent codex
+npx skills@1.7.4 add https://github.com/Ynzuses/office-authoring-suite/tree/v1.0.2 --list
+npx skills@1.7.4 add https://github.com/Ynzuses/office-authoring-suite/tree/v1.0.2 --skill "*" --agent codex
 ```
 
 For Claude Code, use `--agent claude-code` instead of `--agent codex`; the destinations are listed in the table below.
@@ -30,11 +30,11 @@ Expect **4** members: `word-authoring`, `powerpoint-authoring`, `excel-authoring
 To select one member or install the group for your user account:
 
 ```sh
-npx skills@1.7.4 add https://github.com/Ynzuses/office-authoring-suite/tree/v1.0.1 --skill word-authoring --agent codex
-npx skills@1.7.4 add https://github.com/Ynzuses/office-authoring-suite/tree/v1.0.1 --skill "*" --agent codex --global
+npx skills@1.7.4 add https://github.com/Ynzuses/office-authoring-suite/tree/v1.0.2 --skill word-authoring --agent codex
+npx skills@1.7.4 add https://github.com/Ynzuses/office-authoring-suite/tree/v1.0.2 --skill "*" --agent codex --global
 ```
 
-`--global` makes the installation available across projects; omitting it selects the current project. Keep double quotes around the star in PowerShell and common Unix shells. `/tree/v1.0.1` selects the Git tag. Do not append `@1.0.1` to a repository shorthand to mean a product version: the CLI also uses `@` to select a Skill.
+`--global` makes the installation available across projects; omitting it selects the current project. Keep double quotes around the star in PowerShell and common Unix shells. `/tree/v1.0.2` selects the Git tag. Do not append `@1.0.2` to a repository shorthand to mean a product version: the CLI also uses `@` to select a Skill.
 
 ## 3. Choose an agent and installation method
 
@@ -49,7 +49,7 @@ The CLI supports symbolic links and copies. Add `--copy` when links are unavaila
 
 ## 4. Use a release ZIP or local checkout
 
-Download `office-authoring-suite-1.0.1.zip`, verify it against the companion `.sha256` file, and extract it. A complete checkout of the fixed tag also works. Install the member directories rather than treating the whole repository as one Skill. Replace this example with the actual extracted group directory:
+Download `office-authoring-suite-1.0.2.zip`, verify it against the companion `.sha256` file, and extract it. A complete checkout of the fixed tag also works. Install the member directories rather than treating the whole repository as one Skill. Replace this example with the actual extracted group directory:
 
 ```sh
 npx skills@1.7.4 add "./office-authoring-suite" --list
@@ -104,6 +104,16 @@ npx skills@1.7.4 remove word-authoring --agent codex
 ```
 
 Add `--global` when removing a user-wide installation. Remove only the intended member. `check` inspects upstream state; it does not establish compatibility. For a pinned tag, review the new release, then explicitly run `add` against its new `/tree/vX.Y.Z` URL using the same scope. Retain the previous ZIP, lock file, and local changes for rollback. Branch-tracking users can review and run `npx skills@1.7.4 update <skill-name> --project` or `--global`; automatic updates are not a version pin.
+
+## Optional: a reporting rule for every task
+
+A Skill's instructions apply only while it is loaded, and installing Skills does not change your agent's own settings. If you want every task, including those that load no Skill, to open its final report with unresolved gaps, add this to your agent's user-level instructions yourself:
+
+```text
+When a task ends with anything unresolved, start the final report with it, before the results: missing or unreadable files or inputs, checks that were skipped or failed, assumptions made in place of my input, and decisions only I can make. For each, say what it affects and what would close it.
+```
+
+For Claude Code, use `~/.claude/CLAUDE.md` or a file in `~/.claude/rules/`; for Codex, `~/.codex/AGENTS.md`; other agents have their own user-level instruction file. The members of this group already apply the rule to the reports they produce.
 
 ## Privacy, license, and help
 

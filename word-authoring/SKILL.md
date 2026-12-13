@@ -3,7 +3,7 @@ name: word-authoring
 description: "Create editable Word DOCX documents from approved text or structured content, with semantic styles, bilingual typography, package checks, and native Word acceptance. Use for new reports, letters, handouts, or Markdown-to-Word delivery. Compose with research-document-delivery for complex revisions, comments, tracked changes or frozen submissions. Do not use for prose-only answers or courseware explanation."
 license: Apache-2.0
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Word authoring
@@ -37,7 +37,7 @@ Create an editable document whose content, package integrity and native appearan
    ```
 
 8. Render that PDF with available PDF tools and inspect every page. Prefer the workspace's existing rendering entry point. Check clipping, glyph substitution, page breaks, table overflow and references. Compare content against the source. Fix actual defects and repeat affected checks; do not invent defects to satisfy a loop.
-9. Deliver the exact checked file. Any save invalidates earlier evidence. Report content, structural, native-open and visual checks separately, including the final path and hash. If Word is unavailable, deliver the best verified artifact with native compatibility explicitly unverified; a third-party renderer does not establish Word acceptance. Keep unsupported features and intentional exceptions visible in the handoff.
+9. Deliver the exact checked file. Any save invalidates earlier evidence. Report content, structural, native-open and visual checks separately, including the final path and hash. If Word is unavailable, deliver the best verified artifact with native compatibility explicitly unverified; a third-party renderer does not establish Word acceptance. Keep unsupported features and intentional exceptions visible in the handoff. Open the report with anything unverified or unsupported, missing inputs and any decision the user must make, before the results.
 
 ## Prevent unreadable content
 

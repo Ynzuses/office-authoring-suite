@@ -3,7 +3,7 @@ name: powerpoint-authoring
 description: "Create or revise editable PowerPoint PPTX presentations with content-led layouts, relevant cited images and native acceptance. Use for academic/professional decks and image, alignment or crowded-slide corrections. Not for prose outlines without a PPTX request or complex template migration."
 license: Apache-2.0
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # PowerPoint authoring
@@ -46,7 +46,7 @@ For macOS native checks and file-access prompts, read [native-verification.md](r
 
 Render the internal verification export and view **every slide**, including references, both fitted to an ordinary screen and at readable resolution for defects. Zoomed-in legibility is not evidence of audience readability; record whether projection/distance was actually tested or only simulated. Check the principal message, reading order and balance as well as image relevance, legibility, clipping, glyphs, chart values, source lines and intentional layering. Compare text and numbers against the plan; inspect notes separately. After any final-file change, rerun structural/native checks and render again. Previously reviewed pages can carry visual evidence only when the new rendered image bytes match exactly under the same render settings; inspect changed pages again. Deliver only the contracted artifacts, with a single current entrypoint; keep QA intermediates out of the user-facing deliverable list.
 
-If PowerPoint is unavailable, use an available renderer and record the native acceptance gap. Diagnose an installed application's sandbox/automation failure using the native reference before declaring it unavailable. Deliver with an explicit acceptance gap when unresolved; never call the file submission-ready from package/geometry checks alone or silently transfer first visual QA to the user. The helper is for macOS; Windows can use native automation or manual ordinary-open/export checks. A filename, library reload, montage or another application's rendering does not establish native compatibility.
+If PowerPoint is unavailable, use an available renderer and record the native acceptance gap. Diagnose an installed application's sandbox/automation failure using the native reference before declaring it unavailable. Deliver with an explicit acceptance gap when unresolved; never call the file submission-ready from package/geometry checks alone or silently transfer first visual QA to the user. Open the final report with unresolved gaps, missing material and any decision the user must make, before the results. The helper is for macOS; Windows can use native automation or manual ordinary-open/export checks. A filename, library reload, montage or another application's rendering does not establish native compatibility.
 
 ## Dependencies and boundaries
 

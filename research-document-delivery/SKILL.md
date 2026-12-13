@@ -2,7 +2,7 @@
 name: research-document-delivery
 description: "Safely revise, synchronize, clean, render, freeze, and verify Word, Markdown, and PDF deliverables. Use for rich existing documents, comments or tracked changes, OpenXML preservation, cross-format parity, submitted baselines, or final-file validation. Compose with writing or domain methods for content decisions. Do not use for prose-only drafting, citation lookup, routine new-document creation, or ordinary Markdown editing."
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Document Delivery
@@ -140,4 +140,4 @@ Pause if content and format authorities conflict materially, the file contains u
 
 ## Completion Standard
 
-Delivery is complete only when the final file opens, requested review markup is handled, authoritative content and cross-format text agree, package structure passes inspection, citations and semantic formatting remain valid, the delivery directory is clean, the delivery record resolves to current file hashes, and every required validation—including authoritative rendering when required by the delivery contract—has passed for those hashes. If a required application or check is unavailable, the artifact may be handed off as a clearly limited candidate with the failed or unavailable gate and residual risk recorded; do not label it final, submitted-ready, frozen, fully validated, or release-ready. A genuinely inapplicable gate needs a concrete reason, authorizer, and timezone-qualified decision timestamp; required rendering and delivery-package checks cannot be converted to `not-applicable` in a final/release record. The verifier's structural pass is necessary record evidence, never a substitute for this completion judgment.
+Delivery is complete only when the final file opens, requested review markup is handled, authoritative content and cross-format text agree, package structure passes inspection, citations and semantic formatting remain valid, the delivery directory is clean, the delivery record resolves to current file hashes, and every required validation—including authoritative rendering when required by the delivery contract—has passed for those hashes. If a required application or check is unavailable, the artifact may be handed off as a clearly limited candidate with the failed or unavailable gate and residual risk recorded; do not label it final, submitted-ready, frozen, fully validated, or release-ready. A genuinely inapplicable gate needs a concrete reason, authorizer, and timezone-qualified decision timestamp; required rendering and delivery-package checks cannot be converted to `not-applicable` in a final/release record. The verifier's structural pass is necessary record evidence, never a substitute for this completion judgment. Open the final report with any limited or failed gate, missing input and decision awaiting the user, each with what it affects and what would close it, before the results.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 - 2026-12-14
+
+Final reports now open with what is still unresolved: each member's delivery step puts unverified or failed checks, missing inputs and decisions the user must make before the results. The installation guide shows how to add the same rule to an agent's user-level instructions. No script, template or schema changed.
+
 ## 1.0.1 - 2026-11-11
 
 Installation and invocation guidance now covers Claude Code (`--agent claude-code`, invocation by name) alongside Codex, and fixed-tag links, the installer pin and asset names refer to v1.0.1. Fixed the PowerPoint export check's PDF page count on systems whose `pdfinfo` prints metadata in a non-UTF-8 code page (for example a Chinese-locale Windows time-zone name): output is now read as bytes and decoded leniently, so the check no longer fails with a decoding error; a regression test covers it. No other instruction, script, schema or interface change.
